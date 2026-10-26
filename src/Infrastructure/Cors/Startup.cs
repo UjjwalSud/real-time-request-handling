@@ -23,11 +23,19 @@ internal static class Startup
                 var settings = config.GetSection(nameof(CorsSettings)).Get<CorsSettings>()
                                ?? new CorsSettings();
 
-                policy.WithOrigins(settings.AllowedOrigins)
-                    .WithHeaders(settings.AllowedHeaders)
-                    .WithMethods(settings.AllowedMethods);
-
-                // JWT Bearer does not require browser credentials on the normal API policy.
+                if (settings.AllowAnyOrigin)
+                {
+                    policy.SetIsOriginAllowed(_ => true)
+                        .AllowAnyHeader()
+                        .AllowAnyMethod()
+                        .AllowCredentials();
+                }
+                else
+                {
+                    policy.WithOrigins(settings.AllowedOrigins)
+                        .WithHeaders(settings.AllowedHeaders)
+                        .WithMethods(settings.AllowedMethods);
+                }
             }));
     }
 

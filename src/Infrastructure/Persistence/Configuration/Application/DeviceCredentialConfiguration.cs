@@ -15,11 +15,11 @@ public sealed class DeviceCredentialConfiguration : IEntityTypeConfiguration<Dev
 
         builder.Property(credential => credential.DeviceId).IsRequired();
 
-        builder.Property(credential => credential.KeyHash)
+        builder.Property(credential => credential.Key)
             .IsRequired()
             .HasMaxLength(128);
 
         builder.HasIndex(credential => credential.DeviceId);
-        builder.HasIndex(credential => credential.KeyHash);
+        builder.HasIndex(credential => credential.Key);
     }
 }

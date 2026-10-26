@@ -6,7 +6,7 @@ public class DeviceCredential
 
     public Guid DeviceId { get; set; }
 
-    public string KeyHash { get; set; } = string.Empty;
+    public string Key { get; set; } = string.Empty;
 
     public bool IsActive { get; set; }
 

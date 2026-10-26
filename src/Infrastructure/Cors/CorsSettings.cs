@@ -2,6 +2,8 @@ namespace RequestProcessing.Infrastructure.Cors;
 
 public class CorsSettings
 {
+    public bool AllowAnyOrigin { get; set; }
+
     public string[] AllowedOrigins { get; set; } = [];
 
     public string[] AllowedHeaders { get; set; } =

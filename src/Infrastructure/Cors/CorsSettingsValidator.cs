@@ -30,7 +30,7 @@ internal sealed class CorsSettingsValidator : IValidateOptions<CorsSettings>
     {
         var failures = new List<string>();
 
-        if (options.AllowedOrigins is null || options.AllowedOrigins.Length == 0)
+        if (!options.AllowAnyOrigin && (options.AllowedOrigins is null || options.AllowedOrigins.Length == 0))
         {
             Fail(failures, nameof(CorsSettings.AllowedOrigins), "EmptyOriginList");
         }
@@ -83,7 +83,7 @@ internal sealed class CorsSettingsValidator : IValidateOptions<CorsSettings>
             }
         }
 
-        if (options.AllowCredentials)
+        if (options.AllowCredentials && !options.AllowAnyOrigin)
         {
             Fail(failures, nameof(CorsSettings.AllowCredentials), "CredentialsNotAllowedForBearerApi");
         }

@@ -57,7 +57,7 @@ internal sealed class OuterSystemDevelopmentSeeder(
                 {
                     Id = device.CredentialId,
                     DeviceId = device.Id,
-                    KeyHash = DeviceKeyHasher.Hash(settings.Keys[device.Name], settings.Pepper!),
+                    Key = device.Key,
                     IsActive = device.CredentialActive,
                     ExpiresAt = device.ExpiresAt
                 });
@@ -87,11 +87,6 @@ internal sealed class OuterSystemDevelopmentSeeder(
 
     private static void Validate(OuterSystemSeedSettings settings)
     {
-        if (string.IsNullOrWhiteSpace(settings.Pepper))
-        {
-            throw new InvalidOperationException("OuterSystemSeed pepper is not configured.");
-        }
-
         if (settings.Systems.Count == 0)
         {
             throw new InvalidOperationException("OuterSystemSeed has no systems.");
@@ -122,7 +117,7 @@ internal sealed class OuterSystemDevelopmentSeeder(
                     throw new InvalidOperationException($"OuterSystemSeed device {device.Name} is listed more than once.");
                 }
 
-                if (!settings.Keys.TryGetValue(device.Name, out var key) || string.IsNullOrWhiteSpace(key))
+                if (string.IsNullOrWhiteSpace(device.Key))
                 {
                     throw new InvalidOperationException($"OuterSystemSeed is missing a key for device {device.Name}.");
                 }

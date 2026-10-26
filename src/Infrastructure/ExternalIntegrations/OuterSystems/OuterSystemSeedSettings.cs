@@ -4,10 +4,6 @@ public sealed class OuterSystemSeedSettings
 {
     public const string SectionName = "OuterSystemSeed";
 
-    public string? Pepper { get; set; }
-
-    public Dictionary<string, string> Keys { get; set; } = new(StringComparer.OrdinalIgnoreCase);
-
     public List<OuterSystemSeedSystem> Systems { get; set; } = [];
 }
 
@@ -29,6 +25,8 @@ public sealed class OuterSystemSeedDevice
     public Guid CredentialId { get; set; }
 
     public string Name { get; set; } = string.Empty;
+
+    public string Key { get; set; } = string.Empty;
 
     public bool IsActive { get; set; }
 

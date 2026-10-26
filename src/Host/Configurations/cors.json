@@ -1,5 +1,6 @@
 {
   "CorsSettings": {
+    "AllowAnyOrigin": true,
     "AllowedOrigins": [],
     "AllowedHeaders": [
       "Authorization",
