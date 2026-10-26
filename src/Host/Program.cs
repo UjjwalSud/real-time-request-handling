@@ -1,23 +1,35 @@
+using RequestProcessing.Host.Configurations;
 using RequestProcessing.Infrastructure;
+using RequestProcessing.Infrastructure.Common;
+using RequestProcessing.Infrastructure.Json;
+using RequestProcessing.Infrastructure.Logging.Serilog;
+using Serilog;
 
-var builder = WebApplication.CreateBuilder(args);
+StaticLogger.EnsureInitialized();
+Log.Information("Server Booting Up...");
 
-builder.Services.AddControllers();
-builder.Services.AddOpenApi();
-builder.Services.AddInfrastructure();
-
-var app = builder.Build();
-
-if (app.Environment.IsDevelopment())
+try
 {
-    app.MapOpenApi();
+    var builder = WebApplication.CreateBuilder(args);
+
+    builder.AddConfigurations().RegisterSerilog();
+    builder.Services.AddControllers().SetJsonSerializerOptions();
+    builder.Services.AddInfrastructure(builder.Configuration);
+
+    var app = builder.Build();
+
+    app.UseInfrastructure(builder.Configuration);
+    app.MapEndpoints();
+    app.Run();
 }
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
-
-app.MapControllers();
-app.MapInfrastructure();
-
-app.Run();
+catch (Exception ex) when (!ex.GetType().Name.Equals("HostAbortedException", StringComparison.Ordinal))
+{
+    StaticLogger.EnsureInitialized();
+    Log.Fatal(ex, "Unhandled exception");
+}
+finally
+{
+    StaticLogger.EnsureInitialized();
+    Log.Information("Server Shutting down...");
+    Log.CloseAndFlush();
+}

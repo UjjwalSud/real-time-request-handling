@@ -1,0 +1,18 @@
+{
+  "CorsSettings": {
+    "AllowedOrigins": [],
+    "AllowedHeaders": [
+      "Authorization",
+      "Content-Type",
+      "Accept",
+      "X-SignalR-User-Agent"
+    ],
+    "AllowedMethods": [
+      "GET",
+      "POST",
+      "PUT",
+      "DELETE"
+    ],
+    "AllowCredentials": false
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "RateLimitSettings": {
+    "Enabled": true,
+    "General": { "PermitLimit": 120, "WindowSeconds": 60, "QueueLimit": 0 },
+    "Authentication": { "PermitLimit": 10, "WindowSeconds": 60, "QueueLimit": 0 },
+    "PasswordReset": { "PermitLimit": 3, "WindowMinutes": 15, "QueueLimit": 0 },
+    "Registration": { "PermitLimit": 5, "WindowMinutes": 15, "QueueLimit": 0 },
+    "TwoFactor": { "PermitLimit": 5, "WindowMinutes": 10, "QueueLimit": 0 },
+    "RefreshToken": { "PermitLimit": 30, "WindowSeconds": 60, "QueueLimit": 0 },
+    "SocialLogin": { "PermitLimit": 10, "WindowSeconds": 60, "QueueLimit": 0 },
+    "AnonymousParticipant": { "PermitLimit": 20, "WindowMinutes": 5, "QueueLimit": 0 },
+    "StripeWebhook": { "PermitLimit": 120, "WindowSeconds": 60, "QueueLimit": 0 }
+  }
+}

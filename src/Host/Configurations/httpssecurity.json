@@ -1,0 +1,17 @@
+{
+  "HttpsSecuritySettings": {
+    "EnableHttpsRedirection": true,
+    "EnableHsts": false,
+    "HstsMaxAgeDays": 1,
+    "IncludeSubDomains": false,
+    "Preload": false,
+    "HttpsPort": null,
+    "ForwardedHeaders": {
+      "Enabled": false,
+      "ForwardLimit": 1,
+      "KnownProxies": [],
+      "KnownNetworks": [],
+      "ClearKnownNetworksAndProxies": false
+    }
+  }
+}

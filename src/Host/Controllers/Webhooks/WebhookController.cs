@@ -1,13 +1,11 @@
-using Microsoft.AspNetCore.Mvc;
 using RequestProcessing.Application.Webhooks;
 using RequestProcessing.Application.Webhooks.Model.Request;
 using RequestProcessing.Application.Webhooks.Model.Response;
+using RequestProcessing.Host.Controllers.BaseControllers;
 
 namespace RequestProcessing.Host.Controllers.Webhooks;
 
-[ApiController]
-[Route("api/webhook")]
-public sealed class WebhookController(IWebhookService webhookService) : ControllerBase
+public sealed class WebhookController(IWebhookService webhookService) : VersionNeutralApiController
 {
     [HttpPost("receive")]
     public async Task<ActionResult<WebhookResponse>> Receive(WebhookRequest request, CancellationToken cancellationToken)

@@ -1,0 +1,14 @@
+{
+  "SecurityHeaderSettings": {
+    "Enable": true,
+    "Headers": {
+      "XFrameOptions": "DENY",
+      "XContentTypeOptions": "nosniff",
+      "ReferrerPolicy": "same-origin",
+      "PermissionsPolicy": "geolocation=(), camera=()",
+      "SameSite": "",
+      "XXSSProtection": "",
+      "AuthenticatedCacheControl": "no-store"
+    }
+  }
+}

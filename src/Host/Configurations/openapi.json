@@ -1,0 +1,14 @@
+{
+  "SwaggerSettings": {
+    "Enable": true,
+    "Title": "Request Processing",
+    "Version": "1.0.0",
+    "Description": "Real-time request handling API",
+    "ContactName": "Request Processing",
+    "ContactEmail": "",
+    "ContactUrl": "",
+    "License": false,
+    "LicenseName": "",
+    "LicenseUrl": ""
+  }
+}
