@@ -1,0 +1,28 @@
+@RequestProcessing.Host_HostAddress = http://localhost:5290
+
+### Valid webhook
+POST {{RequestProcessing.Host_HostAddress}}/api/webhook/receive
+Content-Type: application/json
+
+{
+  "externalRequestId": "EXT-1001",
+  "source": "external-system",
+  "targetApplicationId": "WPF-001",
+  "customerName": "Sample Customer",
+  "amount": 125.50,
+  "description": "Sample request",
+  "createdAt": "2026-10-26T08:00:00Z"
+}
+
+### Missing external id and negative amount
+POST {{RequestProcessing.Host_HostAddress}}/api/webhook/receive
+Content-Type: application/json
+
+{
+  "source": "external-system",
+  "targetApplicationId": "WPF-001",
+  "customerName": "Sample Customer",
+  "amount": -1,
+  "description": "Sample request",
+  "createdAt": "2026-10-26T08:00:00Z"
+}
