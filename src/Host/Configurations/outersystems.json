@@ -9,14 +9,14 @@
           {
             "Id": "22222222-2222-2222-2222-222222222201",
             "CredentialId": "33333333-3333-3333-3333-333333333301",
-            "Name": "POS-001",
+            "Name": "Device-001",
             "IsActive": true,
             "CredentialActive": true
           },
           {
             "Id": "22222222-2222-2222-2222-222222222202",
             "CredentialId": "33333333-3333-3333-3333-333333333302",
-            "Name": "POS-002",
+            "Name": "Device-002",
             "IsActive": true,
             "CredentialActive": true
           }
@@ -30,7 +30,7 @@
           {
             "Id": "22222222-2222-2222-2222-222222222203",
             "CredentialId": "33333333-3333-3333-3333-333333333303",
-            "Name": "POS-003",
+            "Name": "Device-003",
             "IsActive": true,
             "CredentialActive": true,
             "ExpiresAt": "2000-01-01T00:00:00Z"
@@ -38,7 +38,7 @@
           {
             "Id": "22222222-2222-2222-2222-222222222204",
             "CredentialId": "33333333-3333-3333-3333-333333333304",
-            "Name": "POS-004",
+            "Name": "Device-004",
             "IsActive": false,
             "CredentialActive": true
           }

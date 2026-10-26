@@ -53,16 +53,10 @@ public class ResponseLoggingMiddleware : IMiddleware
             responseBody = await new StreamReader(httpContext.Response.Body).ReadToEndAsync();
         }
 
-        var userId = _currentUser.GetUserId();
-        var tenantId = _currentUser.GetTenant();
-        if (userId != Guid.Empty)
+        var deviceId = _currentUser.GetDeviceId();
+        if (deviceId != Guid.Empty)
         {
-            LogContext.PushProperty("UserId", userId);
-        }
-
-        if (tenantId != -1)
-        {
-            LogContext.PushProperty("Tenant", tenantId);
+            LogContext.PushProperty("DeviceId", deviceId);
         }
 
         LogContext.PushProperty("StatusCode", httpContext.Response.StatusCode);

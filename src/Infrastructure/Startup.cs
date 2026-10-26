@@ -39,6 +39,7 @@ public static class Startup
             .AddServices()
             .AddPersistence()
             .AddOuterSystems()
+            .AddDeviceKeyAuthentication()
             .AddAuthorization()
             .AddScoped<IWebhookService, WebhookService>();
     }
@@ -67,6 +68,7 @@ public static class Startup
             .UseSecurityHeaders(config)
             .UseRouting()
             .UseCorsPolicy()
+            .UseAuthentication()
             .UseCurrentUser()
             .UseRateLimiting(config)
             .UseAuthorization()

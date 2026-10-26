@@ -44,12 +44,11 @@ internal class ExceptionMiddleware : IMiddleware
         {
             var originalException = exception;
 
-            string email = _currentUser.GetUserEmail() is string userEmail ? userEmail : "Anonymous";
-            var userId = _currentUser.GetUserId();
-            var tenantId = _currentUser.GetTenant();
-            if (userId != Guid.Empty) LogContext.PushProperty("UserId", userId);
-            LogContext.PushProperty("UserEmail", email);
-            if (tenantId != -1) LogContext.PushProperty("Tenant", tenantId);
+            var deviceId = _currentUser.GetDeviceId();
+            if (deviceId != Guid.Empty)
+            {
+                LogContext.PushProperty("DeviceId", deviceId);
+            }
 
             string errorId = Guid.NewGuid().ToString();
             LogContext.PushProperty("ErrorId", errorId);

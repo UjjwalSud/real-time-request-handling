@@ -1,89 +1,37 @@
-using RequestProcessing.Application.Common.Interfaces;
 using System.Security.Claims;
+using RequestProcessing.Application.Common.Interfaces;
 
 namespace RequestProcessing.Infrastructure.Auth;
 
 public class CurrentUser : ICurrentUser, ICurrentUserInitializer
 {
-    private ClaimsPrincipal? _user;
+    private ClaimsPrincipal? _principal;
 
-    public string? Name => _user?.Identity?.Name;
+    public string? Name => _principal?.Identity?.Name;
 
-    private Guid _userId = Guid.Empty;
-    private Guid _tenantUniqueId = Guid.Empty;
-    private int _tenantId = -1;
-
-    public Guid GetUserId() =>
-    IsAuthenticated()
-        ? Guid.Parse(_user?.GetUserId() ?? Guid.Empty.ToString())
-        : _userId;
-
-    public string? GetUserEmail() =>
-        IsAuthenticated()
-            ? _user!.GetEmail()
-            : string.Empty;
+    public Guid GetDeviceId() => ReadDeviceId(_principal);
 
     public bool IsAuthenticated() =>
-        _user?.Identity?.IsAuthenticated is true;
+        _principal?.Identity?.IsAuthenticated is true;
 
-    public bool IsInRole(string role) =>
-        _user?.IsInRole(role) is true;
-
-    public IEnumerable<Claim>? GetUserClaims() =>
-        _user?.Claims;
-
-    public int GetTenant() =>
-   IsAuthenticated()
-       ? int.Parse(_user?.GetTenant() ?? "-1")
-       : _tenantId;
-
-    public Guid GetTenantUniqueId() =>
- IsAuthenticated()
-     ? Guid.Parse(_user?.GetTenantUniqueId() ?? Guid.Empty.ToString())
-     : _tenantUniqueId;
-
-    public Guid? GetSessionId()
+    public void SetCurrentUser(ClaimsPrincipal principal)
     {
-        if (!IsAuthenticated())
+        if (IsAuthenticated())
         {
-            return null;
-        }
+            if (principal.Identity?.IsAuthenticated is true && GetDeviceId() == ReadDeviceId(principal))
+            {
+                return;
+            }
 
-        var value = _user?.GetSessionId();
-        return Guid.TryParse(value, out var sessionId) ? sessionId : null;
-    }
-
-    public void SetCurrentUser(ClaimsPrincipal user)
-    {
-        if (_user != null)
-        {
             throw new Exception("Method reserved for in-scope initialization");
         }
 
-        _user = user;
+        _principal = principal;
     }
 
-    public void SetCurrentUserId(string userId)
+    private static Guid ReadDeviceId(ClaimsPrincipal? principal)
     {
-        if (_userId != Guid.Empty)
-        {
-            throw new Exception("Method reserved for in-scope initialization");
-        }
-
-        if (!string.IsNullOrEmpty(userId))
-        {
-            _userId = Guid.Parse(userId);
-        }
-    }
-
-    public void SetCurrentTenant(int tenantId, Guid tenantUniqueId)
-    {
-        if (_tenantId != -1 && _tenantId != 0)
-        {
-            throw new Exception("Method reserved for in-scope initialization");
-        }
-
-        _tenantUniqueId = tenantUniqueId;
-        _tenantId = tenantId;
+        var value = principal?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        return Guid.TryParse(value, out var deviceId) ? deviceId : Guid.Empty;
     }
 }

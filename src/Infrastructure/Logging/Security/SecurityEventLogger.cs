@@ -12,10 +12,7 @@ public static class SecurityEventLogger
         string eventName,
         string outcome,
         string? reasonCode = null,
-        string? userId = null,
-        string? targetUserId = null,
-        string? tenantId = null,
-        string? sessionId = null,
+        string? deviceId = null,
         string? authenticationMethod = null,
         string? correlationId = null,
         string? errorId = null,
@@ -41,24 +38,9 @@ public static class SecurityEventLogger
             logger = logger.ForContext("ReasonCode", reasonCode);
         }
 
-        if (!string.IsNullOrWhiteSpace(userId))
+        if (!string.IsNullOrWhiteSpace(deviceId))
         {
-            logger = logger.ForContext("UserId", userId);
-        }
-
-        if (!string.IsNullOrWhiteSpace(targetUserId))
-        {
-            logger = logger.ForContext("TargetUserId", targetUserId);
-        }
-
-        if (!string.IsNullOrWhiteSpace(tenantId))
-        {
-            logger = logger.ForContext("TenantId", tenantId);
-        }
-
-        if (!string.IsNullOrWhiteSpace(sessionId))
-        {
-            logger = logger.ForContext("SessionId", sessionId);
+            logger = logger.ForContext("DeviceId", deviceId);
         }
 
         if (!string.IsNullOrWhiteSpace(authenticationMethod))
@@ -100,10 +82,7 @@ public static class SecurityEventLogger
         string outcome,
         string message,
         string? reasonCode = null,
-        string? userId = null,
-        string? targetUserId = null,
-        string? tenantId = null,
-        string? sessionId = null,
+        string? deviceId = null,
         string? authenticationMethod = null,
         string? correlationId = null,
         string? errorId = null,
@@ -116,10 +95,7 @@ public static class SecurityEventLogger
                 eventName,
                 outcome,
                 reasonCode,
-                userId,
-                targetUserId,
-                tenantId,
-                sessionId,
+                deviceId,
                 authenticationMethod,
                 correlationId,
                 errorId,
@@ -134,10 +110,7 @@ public static class SecurityEventLogger
         string eventName,
         string message,
         string? reasonCode = null,
-        string? userId = null,
-        string? targetUserId = null,
-        string? tenantId = null,
-        string? sessionId = null,
+        string? deviceId = null,
         string? authenticationMethod = null,
         string? remoteIp = null,
         HttpContext? httpContext = null) =>
@@ -147,10 +120,7 @@ public static class SecurityEventLogger
             "Success",
             message,
             reasonCode,
-            userId,
-            targetUserId,
-            tenantId,
-            sessionId,
+            deviceId,
             authenticationMethod,
             remoteIp: remoteIp,
             httpContext: httpContext);
@@ -159,10 +129,7 @@ public static class SecurityEventLogger
         string eventName,
         string message,
         string? reasonCode = null,
-        string? userId = null,
-        string? targetUserId = null,
-        string? tenantId = null,
-        string? sessionId = null,
+        string? deviceId = null,
         string? authenticationMethod = null,
         string? remoteIp = null,
         HttpContext? httpContext = null) =>
@@ -172,10 +139,7 @@ public static class SecurityEventLogger
             "Failure",
             message,
             reasonCode,
-            userId,
-            targetUserId,
-            tenantId,
-            sessionId,
+            deviceId,
             authenticationMethod,
             remoteIp: remoteIp,
             httpContext: httpContext);
@@ -184,8 +148,7 @@ public static class SecurityEventLogger
         string eventName,
         string message,
         string? reasonCode = null,
-        string? userId = null,
-        string? tenantId = null,
+        string? deviceId = null,
         HttpContext? httpContext = null) =>
         Write(
             LogEventLevel.Error,
@@ -193,7 +156,6 @@ public static class SecurityEventLogger
             "Failure",
             message,
             reasonCode,
-            userId,
-            tenantId: tenantId,
+            deviceId,
             httpContext: httpContext);
 }
