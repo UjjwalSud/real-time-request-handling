@@ -8,10 +8,14 @@ internal static class OuterSystemStartup
 {
     internal static IServiceCollection AddOuterSystems(this IServiceCollection services)
     {
+        services.AddOptions<OuterSystemSeedSettings>()
+            .BindConfiguration(OuterSystemSeedSettings.SectionName);
+
         services.AddDbContext<OuterSystemDbContext>(options =>
             options.UseInMemoryDatabase(OuterSystemDbContext.DatabaseName));
 
         services.AddScoped<IOuterSystemService, OuterSystemService>();
+        services.AddHostedService<OuterSystemDevelopmentSeeder>();
 
         return services;
     }

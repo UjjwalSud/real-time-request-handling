@@ -6,6 +6,7 @@
     <AssemblyName>RequestProcessing.Host</AssemblyName>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <UserSecretsId>request-processing-host</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

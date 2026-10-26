@@ -28,7 +28,9 @@ internal static class Startup
             .AddJsonFile($"{configurationsDirectory}/httpssecurity.json", optional: false, reloadOnChange: true)
             .AddJsonFile($"{configurationsDirectory}/httpssecurity.{env.EnvironmentName}.json", optional: true, reloadOnChange: true)
             .AddJsonFile($"{configurationsDirectory}/ratelimit.json", optional: false, reloadOnChange: true)
-            .AddJsonFile($"{configurationsDirectory}/ratelimit.{env.EnvironmentName}.json", optional: true, reloadOnChange: true);
+            .AddJsonFile($"{configurationsDirectory}/ratelimit.{env.EnvironmentName}.json", optional: true, reloadOnChange: true)
+            .AddJsonFile($"{configurationsDirectory}/outersystems.json", optional: false, reloadOnChange: true)
+            .AddJsonFile($"{configurationsDirectory}/outersystems.{env.EnvironmentName}.json", optional: true, reloadOnChange: true);
 
         if (env.IsDevelopment())
         {
