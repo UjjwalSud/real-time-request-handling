@@ -8,10 +8,12 @@ using RequestProcessing.Infrastructure.Auth;
 using RequestProcessing.Infrastructure.Caching;
 using RequestProcessing.Infrastructure.Common;
 using RequestProcessing.Infrastructure.Cors;
+using RequestProcessing.Infrastructure.ExternalIntegrations.OuterSystems;
 using RequestProcessing.Infrastructure.Https;
 using RequestProcessing.Infrastructure.Middleware;
 using RequestProcessing.Infrastructure.Notifications;
 using RequestProcessing.Infrastructure.OpenApi;
+using RequestProcessing.Infrastructure.Persistence;
 using RequestProcessing.Infrastructure.RateLimiting;
 using RequestProcessing.Infrastructure.SecurityHeaders;
 using RequestProcessing.Infrastructure.Webhooks;
@@ -35,6 +37,8 @@ public static class Startup
             .AddRequestLogging(config)
             .AddRouting(options => options.LowercaseUrls = true)
             .AddServices()
+            .AddPersistence()
+            .AddOuterSystems()
             .AddAuthorization()
             .AddScoped<IWebhookService, WebhookService>();
     }
