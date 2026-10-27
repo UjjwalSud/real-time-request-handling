@@ -14,7 +14,15 @@ Bearer <secret>
 Bearer DeviceKey <secret>
 ```
 
-`Device-001` is the device name. The value to send is that device's `Key` in `src/Host/Configurations/outersystems.json`.
+`Device-001` is the device name. The value to send is that device's `Key` from:
+
+`src/Host/Configurations/outersystems.json` → `OuterSystemSeed` → `Systems` → `Devices` → `Key`
+
+Example for Device-001:
+
+```text
+Yf+VChQsFG/SFx2Uif2rrANoHDmz4+zT3v+i4re0fEM=
+```
 
 On the [SignalR Web Client](https://gourav-d.github.io/SignalR-Web-Client/dist/), use the Advance view:
 
@@ -68,7 +76,9 @@ Flow:
 
 ## Where the key is stored
 
-Each device in `src/Host/Configurations/outersystems.json` has a `Key`. That is the exact value you send. For this POC it is stored and compared directly. There is no pepper and no hash.
+Path: `src/Host/Configurations/outersystems.json` → `OuterSystemSeed.Systems[].Devices[].Key`
+
+That `Key` is the exact value you send in `Authorization` / `access_token`. For this POC it is stored and compared directly. There is no pepper and no hash.
 
 ## Work queue (POC)
 
