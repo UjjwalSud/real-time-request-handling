@@ -10,6 +10,7 @@ using RequestProcessing.Infrastructure.Common;
 using RequestProcessing.Infrastructure.Cors;
 using RequestProcessing.Infrastructure.ExternalIntegrations.OuterSystems;
 using RequestProcessing.Infrastructure.Https;
+using RequestProcessing.Infrastructure.Messaging;
 using RequestProcessing.Infrastructure.Middleware;
 using RequestProcessing.Infrastructure.Notifications;
 using RequestProcessing.Infrastructure.OpenApi;
@@ -38,10 +39,13 @@ public static class Startup
             .AddRouting(options => options.LowercaseUrls = true)
             .AddServices()
             .AddPersistence()
+            .AddMessaging()
             .AddOuterSystems()
             .AddDeviceKeyAuthentication()
             .AddAuthorization()
-            .AddScoped<IWebhookService, WebhookService>();
+            .AddScoped<WebhookService>()
+            .AddScoped<IWebhookService>(sp => sp.GetRequiredService<WebhookService>())
+            .AddScoped<IWebhookDeliveryProcessor>(sp => sp.GetRequiredService<WebhookService>());
     }
 
     private static IServiceCollection AddApiVersioning(this IServiceCollection services) =>

@@ -1,4 +1,3 @@
-using Microsoft.EntityFrameworkCore;
 using RequestProcessing.Application.Webhooks.Model.Request;
 using RequestProcessing.Application.Webhooks.Model.Response;
 using RequestProcessing.Domain.Enums.Webhooks;
@@ -19,9 +18,6 @@ public partial class WebhookService
         if (log.Status == WebhookRequestLogStatus.ToBeProcessed)
         {
             await ProcessDeliveryAsync(log.Id, cancellationToken);
-            log = await _db.WebhookRequestLogs
-                .AsNoTracking()
-                .FirstAsync(item => item.Id == log.Id, cancellationToken);
         }
 
         return new WebhookResponse

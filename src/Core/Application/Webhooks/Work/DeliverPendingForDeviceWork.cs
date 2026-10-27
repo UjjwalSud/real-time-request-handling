@@ -1,0 +1,5 @@
+using RequestProcessing.Application.Common.Messaging;
+
+namespace RequestProcessing.Application.Webhooks.Work;
+
+public sealed record DeliverPendingForDeviceWork(Guid DeviceId) : IWorkItem;
