@@ -2,16 +2,14 @@ using System.ComponentModel.DataAnnotations;
 
 namespace RequestProcessing.Application.Webhooks.Model.Request;
 
-public sealed class WebhookRequest  
+public sealed class WebhookRequest
 {
+    // Maps to OuterSystemSeed Systems.Devices.Id
     [Required]
-    public string ExternalRequestId { get; set; } = string.Empty;
+    public Guid ExternalRequestId { get; set; }
 
     [Required]
     public string Source { get; set; } = string.Empty;
-
-    [Required]
-    public string TargetApplicationId { get; set; } = string.Empty;
 
     [Required]
     public string CustomerName { get; set; } = string.Empty;
@@ -21,8 +19,4 @@ public sealed class WebhookRequest
 
     [Required]
     public string Description { get; set; } = string.Empty;
-
-    public DateTimeOffset CreatedAt { get; set; }
-
-   
 }

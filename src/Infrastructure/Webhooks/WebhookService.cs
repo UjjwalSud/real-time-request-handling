@@ -1,25 +1,29 @@
 using Microsoft.Extensions.Logging;
+using RequestProcessing.Application.Common.Interfaces;
+using RequestProcessing.Application.ExternalIntegrations.OuterSystems;
 using RequestProcessing.Application.Webhooks;
-using RequestProcessing.Application.Webhooks.Model.Request;
-using RequestProcessing.Application.Webhooks.Model.Response;
-using RequestProcessing.Shared.Common;
+using RequestProcessing.Infrastructure.Persistence.Context;
 
 namespace RequestProcessing.Infrastructure.Webhooks;
 
-public sealed class WebhookService(ILogger<WebhookService> logger) : IWebhookService
+public partial class WebhookService : IWebhookService
 {
-    public Task<WebhookResponse> AcceptAsync(WebhookRequest request, CancellationToken cancellationToken)
+    private const int DefaultTotalRetries = 3;
+
+    private readonly ApplicationDbContext _db;
+    private readonly IOuterSystemService _outerSystems;
+    private readonly ISerializerService _serializer;
+    private readonly ILogger<WebhookService> _logger;
+
+    public WebhookService(
+        ApplicationDbContext db,
+        IOuterSystemService outerSystems,
+        ISerializerService serializer,
+        ILogger<WebhookService> logger)
     {
-        cancellationToken.ThrowIfCancellationRequested();
-
-        var requestId = RequestIds.CreateRequestId();
-        logger.LogInformation("Processed request {RequestId} for external request {ExternalRequestId} targeting {TargetApplicationId}", requestId, request.ExternalRequestId, request.TargetApplicationId);
-
-        return Task.FromResult(new WebhookResponse
-        {
-            RequestId = requestId,
-            Success = true,
-            Message = Messages.WebhookProcessed
-        });
+        _db = db;
+        _outerSystems = outerSystems;
+        _serializer = serializer;
+        _logger = logger;
     }
 }

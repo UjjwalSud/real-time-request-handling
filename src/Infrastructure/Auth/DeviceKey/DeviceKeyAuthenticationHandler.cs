@@ -30,43 +30,17 @@ public sealed class DeviceKeyAuthenticationHandler : AuthenticationHandler<Authe
             return AuthenticateResult.NoResult();
         }
 
-        if (key.Length == 0)
-        {
-            return Fail("InvalidKey", null);
-        }
-
         var directory = Context.RequestServices.GetRequiredService<IOuterSystemService>();
-        var system = await directory.FindSystemByDeviceKeyAsync(key);
-        if (system?.Device is null)
+        var validation = await directory.ValidateDeviceByKeyAsync(key);
+        if (!validation.IsValid)
         {
-            return Fail("InvalidKey", null);
-        }
-
-        var device = system.Device;
-        if (!device.CredentialActive)
-        {
-            return Fail("InactiveCredential", device.Id);
-        }
-
-        if (device.ExpiresAt is { } expiresAt && expiresAt <= DateTimeOffset.UtcNow)
-        {
-            return Fail("Expired", device.Id);
-        }
-
-        if (!device.IsActive)
-        {
-            return Fail("InactiveDevice", device.Id);
-        }
-
-        if (!system.IsActive)
-        {
-            return Fail("InactiveSystem", device.Id);
+            return Fail(validation.ReasonCode ?? "InvalidKey", validation.DeviceId == Guid.Empty ? null : validation.DeviceId);
         }
 
         var claims = new[]
         {
-            new Claim(ClaimTypes.NameIdentifier, device.Id.ToString()),
-            new Claim(ClaimTypes.Name, device.Name)
+            new Claim(ClaimTypes.NameIdentifier, validation.DeviceId.ToString()),
+            new Claim(ClaimTypes.Name, validation.DeviceName ?? string.Empty)
         };
         var identity = new ClaimsIdentity(claims, DeviceKeyDefaults.Scheme);
         var principal = new ClaimsPrincipal(identity);
