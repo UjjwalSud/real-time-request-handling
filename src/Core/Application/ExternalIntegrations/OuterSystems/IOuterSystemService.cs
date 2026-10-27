@@ -4,7 +4,5 @@ namespace RequestProcessing.Application.ExternalIntegrations.OuterSystems;
 
 public interface IOuterSystemService
 {
-    Task<OuterSystem?> FindSystemAsync(Guid id, CancellationToken cancellationToken = default);
-
-    Task<OuterDevice?> FindDeviceAsync(Guid id, CancellationToken cancellationToken = default);
+    Task<OuterSystemDto?> FindSystemByDeviceKeyAsync(string key, CancellationToken cancellationToken = default);
 }

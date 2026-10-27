@@ -1,11 +1,9 @@
 using Microsoft.AspNetCore.Authentication;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Microsoft.Net.Http.Headers;
 using RequestProcessing.Application.ExternalIntegrations.OuterSystems;
-using RequestProcessing.Infrastructure.Persistence.Context;
 using System.Security.Claims;
 using System.Text.Encodings.Web;
 
@@ -37,43 +35,38 @@ public sealed class DeviceKeyAuthenticationHandler : AuthenticationHandler<Authe
             return Fail("InvalidKey", null);
         }
 
-        var credentials = Context.RequestServices.GetRequiredService<ApplicationDbContext>();
-        var credential = await credentials.DeviceCredentials
-            .AsNoTracking()
-            .FirstOrDefaultAsync(item => item.Key == key);
-
-        if (credential is null)
+        var directory = Context.RequestServices.GetRequiredService<IOuterSystemService>();
+        var system = await directory.FindSystemByDeviceKeyAsync(key);
+        if (system?.Device is null)
         {
             return Fail("InvalidKey", null);
         }
 
-        if (!credential.IsActive)
+        var device = system.Device;
+        if (!device.CredentialActive)
         {
-            return Fail("InactiveCredential", credential.DeviceId);
+            return Fail("InactiveCredential", device.Id);
         }
 
-        if (credential.ExpiresAt is { } expiresAt && expiresAt <= DateTimeOffset.UtcNow)
+        if (device.ExpiresAt is { } expiresAt && expiresAt <= DateTimeOffset.UtcNow)
         {
-            return Fail("Expired", credential.DeviceId);
+            return Fail("Expired", device.Id);
         }
 
-        var directory = Context.RequestServices.GetRequiredService<IOuterSystemService>();
-        var device = await directory.FindDeviceAsync(credential.DeviceId);
-        if (device is null || !device.IsActive)
+        if (!device.IsActive)
         {
-            return Fail("InactiveDevice", credential.DeviceId);
+            return Fail("InactiveDevice", device.Id);
         }
 
-        var system = await directory.FindSystemAsync(device.OuterSystemId);
-        if (system is null || !system.IsActive)
+        if (!system.IsActive)
         {
-            return Fail("InactiveSystem", credential.DeviceId);
+            return Fail("InactiveSystem", device.Id);
         }
 
         var claims = new[]
         {
-            new System.Security.Claims.Claim(ClaimTypes.NameIdentifier, device.Id.ToString()),
-            new System.Security.Claims.Claim(ClaimTypes.Name, device.Name)
+            new Claim(ClaimTypes.NameIdentifier, device.Id.ToString()),
+            new Claim(ClaimTypes.Name, device.Name)
         };
         var identity = new ClaimsIdentity(claims, DeviceKeyDefaults.Scheme);
         var principal = new ClaimsPrincipal(identity);

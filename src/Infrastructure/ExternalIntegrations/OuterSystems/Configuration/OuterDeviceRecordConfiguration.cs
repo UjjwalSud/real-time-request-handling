@@ -18,5 +18,11 @@ public sealed class OuterDeviceRecordConfiguration : IEntityTypeConfiguration<Ou
         builder.Property(device => device.Name)
             .IsRequired()
             .HasMaxLength(200);
+
+        builder.Property(device => device.Key)
+            .IsRequired()
+            .HasMaxLength(128);
+
+        builder.HasIndex(device => device.Key);
     }
 }

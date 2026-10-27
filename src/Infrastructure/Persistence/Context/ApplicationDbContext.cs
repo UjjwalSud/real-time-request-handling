@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using RequestProcessing.Domain;
 
 namespace RequestProcessing.Infrastructure.Persistence.Context;
 
@@ -9,8 +8,6 @@ public class ApplicationDbContext : DbContext
         : base(options)
     {
     }
-
-    public DbSet<DeviceCredential> DeviceCredentials => Set<DeviceCredential>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

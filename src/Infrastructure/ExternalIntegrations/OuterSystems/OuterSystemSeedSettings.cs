@@ -22,8 +22,6 @@ public sealed class OuterSystemSeedDevice
 {
     public Guid Id { get; set; }
 
-    public Guid CredentialId { get; set; }
-
     public string Name { get; set; } = string.Empty;
 
     public string Key { get; set; } = string.Empty;

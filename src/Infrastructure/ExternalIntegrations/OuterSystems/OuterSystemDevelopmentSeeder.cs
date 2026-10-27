@@ -3,9 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using RequestProcessing.Domain;
 using RequestProcessing.Infrastructure.ExternalIntegrations.OuterSystems.DbModels;
-using RequestProcessing.Infrastructure.Persistence.Context;
 
 namespace RequestProcessing.Infrastructure.ExternalIntegrations.OuterSystems;
 
@@ -27,7 +25,6 @@ internal sealed class OuterSystemDevelopmentSeeder(
 
         await using var scope = scopeFactory.CreateAsyncScope();
         var outerSystems = scope.ServiceProvider.GetRequiredService<OuterSystemDbContext>();
-        var credentials = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
         if (await outerSystems.OuterSystems.AnyAsync(cancellationToken))
         {
@@ -50,15 +47,9 @@ internal sealed class OuterSystemDevelopmentSeeder(
                     Id = device.Id,
                     OuterSystemId = system.Id,
                     Name = device.Name,
-                    IsActive = device.IsActive
-                });
-
-                credentials.DeviceCredentials.Add(new DeviceCredential
-                {
-                    Id = device.CredentialId,
-                    DeviceId = device.Id,
                     Key = device.Key,
-                    IsActive = device.CredentialActive,
+                    IsActive = device.IsActive,
+                    CredentialActive = device.CredentialActive,
                     ExpiresAt = device.ExpiresAt
                 });
 
@@ -75,7 +66,6 @@ internal sealed class OuterSystemDevelopmentSeeder(
         }
 
         await outerSystems.SaveChangesAsync(cancellationToken);
-        await credentials.SaveChangesAsync(cancellationToken);
 
         logger.LogInformation(
             "Seeded {SystemCount} outer systems and {DeviceCount} devices.",
@@ -107,9 +97,9 @@ internal sealed class OuterSystemDevelopmentSeeder(
 
             foreach (var device in system.Devices)
             {
-                if (device.Id == Guid.Empty || device.CredentialId == Guid.Empty || string.IsNullOrWhiteSpace(device.Name))
+                if (device.Id == Guid.Empty || string.IsNullOrWhiteSpace(device.Name))
                 {
-                    throw new InvalidOperationException($"OuterSystemSeed system {system.Name} contains a device without an id, credential id, or name.");
+                    throw new InvalidOperationException($"OuterSystemSeed system {system.Name} contains a device without an id or name.");
                 }
 
                 if (!names.Add(device.Name))

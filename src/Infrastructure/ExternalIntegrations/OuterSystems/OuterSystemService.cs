@@ -7,38 +7,38 @@ namespace RequestProcessing.Infrastructure.ExternalIntegrations.OuterSystems;
 
 public sealed class OuterSystemService(OuterSystemDbContext outerSystems) : IOuterSystemService
 {
-    public async Task<OuterSystem?> FindSystemAsync(Guid id, CancellationToken cancellationToken = default)
-    {
-        var record = await outerSystems.OuterSystems
-            .AsNoTracking()
-            .FirstOrDefaultAsync(system => system.Id == id, cancellationToken);
-
-        return record is null ? null : ToModel(record);
-    }
-
-    public async Task<OuterDevice?> FindDeviceAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<OuterSystemDto?> FindSystemByDeviceKeyAsync(string key, CancellationToken cancellationToken = default)
     {
         var record = await outerSystems.OuterDevices
             .AsNoTracking()
-            .FirstOrDefaultAsync(device => device.Id == id, cancellationToken);
+            .Include(device => device.OuterSystem)
+            .FirstOrDefaultAsync(device => device.Key == key, cancellationToken);
 
-        return record is null ? null : ToModel(record);
+        if (record?.OuterSystem is null)
+        {
+            return null;
+        }
+
+        return ToModel(record.OuterSystem, record);
     }
 
-    private static OuterSystem ToModel(OuterSystemRecord record) =>
+    private static OuterSystemDto ToModel(OuterSystemRecord system, OuterDeviceRecord device) =>
         new()
         {
-            Id = record.Id,
-            Name = record.Name,
-            IsActive = record.IsActive
+            Id = system.Id,
+            Name = system.Name,
+            IsActive = system.IsActive,
+            Device = ToModel(device)
         };
 
-    private static OuterDevice ToModel(OuterDeviceRecord record) =>
+    private static OuterDeviceDto ToModel(OuterDeviceRecord record) =>
         new()
         {
             Id = record.Id,
             OuterSystemId = record.OuterSystemId,
             Name = record.Name,
-            IsActive = record.IsActive
+            IsActive = record.IsActive,
+            CredentialActive = record.CredentialActive,
+            ExpiresAt = record.ExpiresAt
         };
 }
