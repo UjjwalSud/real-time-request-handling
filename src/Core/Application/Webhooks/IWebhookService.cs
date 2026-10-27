@@ -6,4 +6,6 @@ namespace RequestProcessing.Application.Webhooks;
 public interface IWebhookService
 {
     Task<WebhookResponse> AcceptAsync(WebhookRequest request, CancellationToken cancellationToken);
+
+    Task DeliverPendingForDeviceAsync(Guid deviceId, CancellationToken cancellationToken = default);
 }

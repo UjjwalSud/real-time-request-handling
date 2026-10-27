@@ -1,5 +1,5 @@
 {
   "MiddlewareSettings": {
-    "EnableHttpsLogging": true
+    "EnableHttpsLogging": false
   }
 }

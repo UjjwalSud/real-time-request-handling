@@ -94,10 +94,12 @@ public static class Extensions
     private static void OverideMinimumLogLevel(LoggerConfiguration serilogConfig)
     {
         serilogConfig
-                     .MinimumLevel.Override("Microsoft", LogEventLevel.Warning)
-                     .MinimumLevel.Override("Hangfire", LogEventLevel.Warning)
+                     .MinimumLevel.Override("Microsoft", LogEventLevel.Fatal)
+                     .MinimumLevel.Override("System", LogEventLevel.Fatal)
+                     .MinimumLevel.Override("Hangfire", LogEventLevel.Fatal)
                      .MinimumLevel.Override("Microsoft.Hosting.Lifetime", LogEventLevel.Information)
-                     .MinimumLevel.Override("Microsoft.EntityFrameworkCore", LogEventLevel.Error);
+                     .MinimumLevel.Override("Microsoft.EntityFrameworkCore", LogEventLevel.Fatal)
+                     .MinimumLevel.Override("RequestProcessing", LogEventLevel.Fatal);
     }
 
     private static void SetMinimumLogLevel(LoggerConfiguration serilogConfig, string minLogLevel)
@@ -113,8 +115,11 @@ public static class Extensions
             case "warning":
                 serilogConfig.MinimumLevel.Warning();
                 break;
+            case "fatal":
+                serilogConfig.MinimumLevel.Fatal();
+                break;
             default:
-                serilogConfig.MinimumLevel.Information();
+                serilogConfig.MinimumLevel.Fatal();
                 break;
         }
     }

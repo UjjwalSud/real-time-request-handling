@@ -1,7 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using RequestProcessing.Infrastructure.ExternalIntegrations.OuterSystems.DbModels;
 
@@ -10,8 +9,7 @@ namespace RequestProcessing.Infrastructure.ExternalIntegrations.OuterSystems;
 internal sealed class OuterSystemDevelopmentSeeder(
     IHostEnvironment environment,
     IOptions<OuterSystemSeedSettings> options,
-    IServiceScopeFactory scopeFactory,
-    ILogger<OuterSystemDevelopmentSeeder> logger) : IHostedService
+    IServiceScopeFactory scopeFactory) : IHostedService
 {
     public async Task StartAsync(CancellationToken cancellationToken)
     {
@@ -52,25 +50,12 @@ internal sealed class OuterSystemDevelopmentSeeder(
                     CredentialActive = device.CredentialActive,
                     ExpiresAt = device.ExpiresAt
                 });
-
-                logger.LogInformation(
-                    "Seeded device {DeviceName} for outer system {SystemName}. DeviceActive={DeviceActive} CredentialActive={CredentialActive} ExpiresAt={ExpiresAt}",
-                    device.Name,
-                    system.Name,
-                    device.IsActive,
-                    device.CredentialActive,
-                    device.ExpiresAt);
             }
 
             outerSystems.OuterSystems.Add(systemRecord);
         }
 
         await outerSystems.SaveChangesAsync(cancellationToken);
-
-        logger.LogInformation(
-            "Seeded {SystemCount} outer systems and {DeviceCount} devices.",
-            settings.Systems.Count,
-            settings.Systems.Sum(system => system.Devices.Count));
     }
 
     public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;

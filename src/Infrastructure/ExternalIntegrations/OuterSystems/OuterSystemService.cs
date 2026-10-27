@@ -1,11 +1,14 @@
 using Microsoft.EntityFrameworkCore;
+using RequestProcessing.Application.Common.Interfaces;
 using RequestProcessing.Application.ExternalIntegrations.OuterSystems;
 using RequestProcessing.Application.ExternalIntegrations.OuterSystems.Models;
 using RequestProcessing.Infrastructure.ExternalIntegrations.OuterSystems.DbModels;
 
 namespace RequestProcessing.Infrastructure.ExternalIntegrations.OuterSystems;
 
-public sealed class OuterSystemService(OuterSystemDbContext outerSystems) : IOuterSystemService
+public sealed class OuterSystemService(
+    OuterSystemDbContext outerSystems,
+    IDateTimeService dateTime) : IOuterSystemService
 {
     public async Task<OuterSystemDto?> FindSystemByDeviceKeyAsync(string key, CancellationToken cancellationToken = default)
     {
@@ -72,7 +75,7 @@ public sealed class OuterSystemService(OuterSystemDbContext outerSystems) : IOut
         return ValidateLoadedSystem(system);
     }
 
-    private static OuterDeviceValidationDto ValidateLoadedSystem(OuterSystemDto system)
+    private OuterDeviceValidationDto ValidateLoadedSystem(OuterSystemDto system)
     {
         var device = system.Device!;
 
@@ -94,7 +97,7 @@ public sealed class OuterSystemService(OuterSystemDbContext outerSystems) : IOut
                 system.Id);
         }
 
-        if (device.ExpiresAt is { } expiresAt && expiresAt <= DateTimeOffset.UtcNow)
+        if (device.ExpiresAt is { } expiresAt && expiresAt <= dateTime.UtcNow)
         {
             return OuterDeviceValidationDto.Invalid(
                 "Expired",

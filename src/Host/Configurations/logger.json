@@ -2,8 +2,8 @@
   "LoggerSettings": {
     "AppName": "RequestProcessing",
     "ElasticSearchUrl": "",
-    "WriteToFile": true,
+    "WriteToFile": false,
     "StructuredConsoleLogging": false,
-    "MinimumLogLevel": "Information"
+    "MinimumLogLevel": "Fatal"
   }
 }

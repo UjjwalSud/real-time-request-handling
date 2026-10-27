@@ -34,7 +34,7 @@ public sealed class DeviceKeyAuthenticationHandler : AuthenticationHandler<Authe
         var validation = await directory.ValidateDeviceByKeyAsync(key);
         if (!validation.IsValid)
         {
-            return Fail(validation.ReasonCode ?? "InvalidKey", validation.DeviceId == Guid.Empty ? null : validation.DeviceId);
+            return Fail(validation.ReasonCode ?? "InvalidKey");
         }
 
         var claims = new[]
@@ -71,12 +71,6 @@ public sealed class DeviceKeyAuthenticationHandler : AuthenticationHandler<Authe
         return false;
     }
 
-    private AuthenticateResult Fail(string reasonCode, Guid? deviceId)
-    {
-        Logger.LogWarning(
-            "Device key authentication failed. ReasonCode={ReasonCode} DeviceId={DeviceId}",
-            reasonCode,
-            deviceId);
-        return AuthenticateResult.Fail(reasonCode);
-    }
+    private static AuthenticateResult Fail(string reasonCode) =>
+        AuthenticateResult.Fail(reasonCode);
 }
